@@ -8,13 +8,16 @@ export const StoreProvider = ({ children }) => {
     return saved ? Number(saved) : 0;
   });
 
-  const updateCartCount = (newCount) => {
-    setCartCount(newCount);
-    localStorage.setItem(STORAGE_KEYS.CART_COUNT, String(newCount));
+  const addToCartCount = (addedAmount = 1) => {
+    setCartCount((prevCount) => {
+      const nextCount = prevCount + addedAmount;
+      localStorage.setItem(STORAGE_KEYS.CART_COUNT, String(nextCount));
+      return nextCount;
+    });
   };
 
   return (
-    <StoreContext.Provider value={{ cartCount, updateCartCount }}>
+    <StoreContext.Provider value={{ cartCount, addToCartCount }}>
       {children}
     </StoreContext.Provider>
   );
